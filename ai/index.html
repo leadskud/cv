@@ -1,361 +1,76 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Никита Кудрин — Руководитель внедрения ИИ · Развитие бизнеса AI- и IT-решений · LLM, автоматизация, инфраструктура</title>
-<meta name="description" content="Руководитель внедрения ИИ и развития бизнеса AI- и IT-решений: LLM, автоматизация процессов, собственная AI-инфраструктура, B2B-продажи.">
-<meta property="og:title" content="Никита Кудрин — внедрение ИИ · развитие бизнеса AI/IT">
-<meta property="og:description" content="Руководитель внедрения ИИ и развития бизнеса AI- и IT-решений: LLM, автоматизация процессов, собственная AI-инфраструктура, B2B-продажи.">
-<meta property="og:type" content="profile">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
-<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%238c2318%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2734%27 fill=%27%23fffdf9%27 text-anchor=%27middle%27%3E%D0%9D%D0%9A%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#f7f4ee; --paper:#fffdf9; --ink:#1b1815; --mut:#6d655c; --hair:#ddd5c8;
-  --rule:#1b1815; --acc:#8c2318;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#16140f; --paper:#1d1a15; --ink:#ece6dc; --mut:#a49a8c; --hair:#332e26; --rule:#ece6dc; --acc:#e2705c; }
-}
-*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
-html{scroll-behavior:smooth}
-body{font:16px/1.7 "Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
-  background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 34px}
-/* --- шапка: имя антиквой, лид крупным кеглем, асимметрия --- */
-header{padding:80px 0 34px;border-bottom:1px solid var(--rule)}
-h1{font-family:Georgia,"Liberation Serif","Times New Roman",serif;font-size:64px;line-height:1;
-  letter-spacing:-1.4px;font-weight:400}
-.role{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.sum{margin-top:30px;max-width:36em;font-size:17.5px;line-height:1.72;color:var(--ink)}
-.sum b{font-weight:700}
-.contacts{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13.5px;
-  letter-spacing:.03em;color:var(--mut);padding-top:16px;border-top:1px solid var(--hair)}
-.contacts a{color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc);font-weight:600}
-/* --- секции: рубрика на полях --- */
-section{padding:56px 0 0}
-h2{font-family:Georgia,"Liberation Serif","Times New Roman",serif;font-size:15px;font-weight:400;
-  font-style:italic;letter-spacing:0;text-transform:none;color:var(--acc);
-  padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:0}
-/* --- метрики: выносные цифры, как врезки в журнале --- */
-.grid{display:block;max-width:52em}
-.metric{background:none;border:0;border-top:1px solid var(--hair);border-radius:0;padding:24px 0 26px;display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:36px;align-items:baseline}
-.metric b{display:block;text-wrap:balance;font-family:Georgia,"Liberation Serif","Times New Roman",serif;
-  font-size:31px;font-weight:400;letter-spacing:-.5px;color:var(--acc);line-height:1.15}
-.metric span{display:block;margin-top:0;font-size:14px;color:var(--mut);line-height:1.6}
-/* --- опыт: дата висит на полях, текст с воздухом --- */
-.job{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:34px;padding:30px 0;
-  border-bottom:1px solid var(--hair);margin:0;position:static;border-left:0}
-.job:before{display:none}
-.job .dates{grid-column:1;font-size:12.5px;letter-spacing:.06em;color:var(--mut);padding-top:9px}
-.job h3{grid-column:2;font-family:Georgia,"Liberation Serif","Times New Roman",serif;
-  font-size:25px;font-weight:400;letter-spacing:-.3px;line-height:1.2;margin:0}
-.job .org{grid-column:2;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--mut)}
-.job p{grid-column:2;margin-top:16px;color:var(--ink);font-size:15.5px;max-width:34em}
-.job ul{grid-column:2;margin:16px 0 0;padding-left:0;list-style:none;max-width:36em}
-.job li{margin-bottom:11px;padding-left:22px;position:relative;font-size:15px;color:var(--ink)}
-.job li:before{content:"—";position:absolute;left:0;top:0;color:var(--acc)}
-.job i{font-style:italic;font-family:Georgia,"Liberation Serif",serif;color:var(--acc);font-size:15px}
-/* --- навыки: набор в подбор, разделитель вместо пилюль --- */
-.chips{display:block;max-width:52em;font-size:15px;line-height:2}
-.chip{display:inline;background:none;color:var(--ink);border-radius:0;padding:0;font-weight:400;font-size:15px}
-.chip:not(:last-child):after{content:" · ";color:var(--acc);font-weight:700}
-.note{margin-top:32px;font-family:Georgia,"Liberation Serif",serif;font-style:italic;font-size:15px;
-  color:var(--mut);background:none;border:0;border-left:2px solid var(--acc);border-radius:0;
-  padding:6px 0 6px 22px;max-width:34em}
-.cta{display:inline-block;margin-top:12px;background:var(--acc);color:#fff8f0;text-decoration:none;
-  border-radius:0;padding:15px 34px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-footer{margin:64px 0 52px;padding-top:22px;border-top:1px solid var(--rule);color:var(--mut);
-  font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media (max-width:720px){
-  h1{font-size:38px}
-  .job{grid-template-columns:1fr;gap:8px}
-  .job .dates,.job h3,.job .org,.job p,.job ul{grid-column:1}
-}
-@media print{
-  @page{size:A4;margin:15mm 14mm}
-  body{font-size:9.5pt;line-height:1.45;background:#fff;color:#000}
-  .wrap{max-width:none;padding:0}
-  header{padding:0 0 12pt}
-  h1{font-size:26pt}.sum{font-size:10pt;margin-top:12pt;max-width:none}
-  section{padding:15pt 0 0}
-  h2{font-size:11pt}
-  .metric span,.job p,.job ul,.note,.chips,.sum{max-width:none}
-  .grid{max-width:none}
-  .metric,.job{padding:8pt 0;break-inside:avoid;page-break-inside:avoid}
-  .metric b{font-size:16pt}
-  .job h3{font-size:13pt}
-  .cta{display:none}
-  a{color:#000}
-  footer{margin:18pt 0 0}
-}
+<!DOCTYPE html><html lang="ru" dir="ltr" data-astro-cid-ju4pidww><head><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Внедряю ИИ в работу продаж и аналитиков. Выбираю вместе с руководителем задачу, которая отнимает время у команды. Например, перед звонком продавцу нужно п…"><title>Никита Кудрин — Руководитель внедрения ИИ</title><link rel="canonical" href="https://cv.kudrin.net/ai/"><link rel="alternate" hreflang="ru" href="https://cv.kudrin.net/ai/"><link rel="alternate" hreflang="x-default" href="https://cv.kudrin.net/ai/"><meta property="og:type" content="website"><meta property="og:title" content="Никита Кудрин — Руководитель внедрения ИИ"><meta property="og:description" content="Внедряю ИИ в работу продаж и аналитиков. Выбираю вместе с руководителем задачу, которая отнимает время у команды. Например, перед звонком продавцу нужно п…"><meta property="og:image" content="https://cv.kudrin.net/ai/og-image.png"><meta property="og:image:alt" content="Руководитель внедрения ИИ"><meta property="og:url" content="https://cv.kudrin.net/ai/"><meta property="og:site_name" content="Никита Кудрин"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Никита Кудрин — Руководитель внедрения ИИ"><meta name="twitter:description" content="Внедряю ИИ в работу продаж и аналитиков. Выбираю вместе с руководителем задачу, которая отнимает время у команды. Например, перед звонком продавцу нужно п…"><meta name="twitter:image" content="https://cv.kudrin.net/ai/og-image.png"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Никита Кудрин","url":"https://cv.kudrin.net/ai/","email":"nikita@kudrin.net"}</script><link rel="stylesheet" href="_astro/fonts.css"><style>.marker[data-astro-cid-x6jkefp5]{align-items:center;gap:.8rem;margin-bottom:1.35rem;font:italic 2rem/1.1 Georgia,serif;display:flex}.marker[data-astro-cid-x6jkefp5]:after{content:"";opacity:.35;background:currentColor;flex:1;height:1px}.continuation[data-astro-cid-kn3buftx]{margin-top:3rem}[data-astro-cid-kn3buftx][data-filtered] .continuation[data-astro-cid-kn3buftx]{margin-top:var(--gap)}[data-astro-cid-kn3buftx][data-filtered] .continuation[data-astro-cid-kn3buftx] h2[data-astro-cid-kn3buftx],.continuation[data-astro-cid-kn3buftx]:not(:has(.app:not([hidden]))){display:none}.filters[data-astro-cid-kn3buftx]{flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 1rem;display:flex}.filters[data-astro-cid-kn3buftx] button[data-astro-cid-kn3buftx],.open-label[data-astro-cid-kn3buftx]{background:var(--color-alt);color:var(--color-cta);border-radius:99px;padding:.52rem 1rem;font-size:.91rem;font-weight:700}.filters[data-astro-cid-kn3buftx] button[data-astro-cid-kn3buftx]{min-height:44px}.filters[data-astro-cid-kn3buftx] [data-astro-cid-kn3buftx][aria-pressed=true],.app[data-astro-cid-kn3buftx]:hover>.open-label[data-astro-cid-kn3buftx]{background:var(--color-cta);color:#fff}.shelf[data-astro-cid-kn3buftx]{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;display:grid}.app[data-astro-cid-kn3buftx]:not([hidden]){text-align:left;border-bottom:1px solid var(--color-line);color:var(--color-heading);align-items:center;gap:1rem;padding:1.25rem 0;display:flex}.glyph[data-astro-cid-kn3buftx]{aspect-ratio:1;border-radius:24%;flex:none;place-items:center;width:4.5rem;display:grid;box-shadow:inset 0 1px 1px #ffffff52,0 3px 6px #00000012}.glyph[data-astro-cid-kn3buftx] svg[data-astro-cid-kn3buftx]{width:87%;height:auto}.description[data-astro-cid-kn3buftx]{overflow-wrap:anywhere;flex:1;gap:.24rem;min-width:0;display:grid}.description[data-astro-cid-kn3buftx] strong[data-astro-cid-kn3buftx]{font-size:1.12rem}.description[data-astro-cid-kn3buftx] span[data-astro-cid-kn3buftx]{color:var(--color-muted);font-size:.925rem}button[data-astro-cid-kn3buftx]{cursor:pointer}dialog[data-astro-cid-kn3buftx]{overscroll-behavior:contain;width:min(35rem,94vw);max-height:90dvh;color:var(--color-heading);border-radius:1.5rem;margin:auto;padding:clamp(1.1rem,4vw,2rem);line-height:1.55;overflow:auto}dialog[data-astro-cid-kn3buftx]::backdrop{backdrop-filter:blur(4px);background:#000000a3}dialog[data-astro-cid-kn3buftx] form[data-astro-cid-kn3buftx] button[data-astro-cid-kn3buftx]{background:var(--color-alt);border-radius:50%;width:44px;height:44px;font-size:1.5rem;position:absolute;top:.75rem;right:.75rem}html:has([data-tool-store] dialog[open]){overflow:hidden}@media (width<=58rem){.shelf[data-astro-cid-kn3buftx]{grid-template-columns:1fr}}@media (width<=30rem){.glyph[data-astro-cid-kn3buftx]{width:3.3rem}.app[data-astro-cid-kn3buftx]:not([hidden]){gap:.65rem}.open-label[data-astro-cid-kn3buftx],.filters[data-astro-cid-kn3buftx] button[data-astro-cid-kn3buftx]{padding:.47rem .65rem;font-size:.8rem}.description[data-astro-cid-kn3buftx] strong[data-astro-cid-kn3buftx]{font-size:1rem}.description[data-astro-cid-kn3buftx] span[data-astro-cid-kn3buftx]{font-size:.9rem}dialog[data-astro-cid-kn3buftx] h3[data-astro-cid-kn3buftx]{overflow-wrap:anywhere;font-size:1.14rem}}
+</style><link rel="stylesheet" href="cv.css"></head><body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast"><div class="shell">
+<a class="logo" href="#top"><img src="favicon.svg" alt="" width="30" height="30">Никита Кудрин</a>
+<nav id="links" aria-label="Разделы резюме"><a href="#proof">Опыт</a><a href="#projects">Проекты</a><a href="#how">Навыки</a><a href="#education">Образование</a></nav>
+<a class="download" href="nikita-kudrin-ai.pdf" download>Скачать PDF <span aria-hidden="true">↓</span></a>
+</div></header>
+<main id="main">
+<section class="shell profile">
+<div class="identity">
+<h1>Никита Кудрин</h1>
+<p class="eyeline">Руководитель внедрения ИИ</p>
+</div>
+<img class="photo" src="img/portrait.webp" alt="Никита Кудрин" width="600" height="600">
+<div class="intro"><p>Внедряю ИИ в работу продаж и аналитиков. Выбираю вместе с руководителем задачу, которая отнимает время у команды. Например, перед звонком продавцу нужно понять, что происходит у клиента и с кем обсуждать закупку.</p><p>Отвечаю за пилот, интеграцию с рабочими системами и обучение сотрудников. Сравниваю, сколько времени и денег уходит на задачу до и после запуска. Проверяю ошибки по источникам и решаю, где нужен контроль специалиста.</p><div class="contacts"><a data-cta="hero" href="mailto:nikita@kudrin.net">nikita@kudrin.net</a><span>Москва · Предпочитаю удалённую работу</span></div></div>
+</section>
+<div id="facts" class="shell stats">
+<div><strong>30+ человек</strong><span>пользовались системой в продажах и привлечении</span></div><div><strong>55 минут</strong><span>заняла подготовка брифа о компании</span></div><div><strong>12 модулей</strong><span>для исследования рынков и компаний</span></div>
+</div>
+<div class="shell part" id="proof"><h2 id="exp">Опыт работы</h2>
+<section class="row" id="job0" aria-label="ИП Кудрин Никита Александрович">
+<div class="date">С 2024 года</div>
+<div><h3>ИП Кудрин Никита Александрович</h3><p class="role">Основатель и архитектор платформы</p>
+<p>Создал платформу для подготовки к переговорам. Продавец получает сведения о компании, имена ответственных за проект и ссылки для проверки.</p>
+<ul><li>Подключил модели на собственных GPU через API. В контрольном замере подготовка брифа о компании заняла около 55 минут.</li><li>После сбоя перенёс мониторинг на отдельный сервер, чтобы при отказе рабочего узла получать оповещения.</li></ul>
+<details><summary>Что передал команде HR-сервиса после пилота</summary><p>Развернул пилот на Dify и передал сотрудникам рабочее пространство с локальной моделью. Команда получила возможность запускать сценарии через интерфейс Dify.</p></details>
+</div></section><section class="row" id="job1" aria-label="Международный IT-аутстаффинг">
+<div class="date">Декабрь 2015 — сейчас</div>
+<div><h3>Международный IT-аутстаффинг</h3><p class="role">Сооснователь, Head of GTM</p>
+<p>Внедрил ИИ в отбор потенциальных заказчиков, обработку ответов и подготовку к переговорам. К ноябрю 2026 года системой пользовались более 30 сотрудников.</p>
+<ul><li>Связал восемь источников данных. Настроил ранжирование компаний по соответствию профилю заказчика.</li><li>Для менеджеров автоматизировал подготовку отраслевых презентаций и страниц под задачу клиента.</li></ul>
+<details><summary>Как отделил аналитику от рабочей CRM</summary><p>Создал копию данных CRM в PostgreSQL. Аналитические запросы выполняются на копии, поэтому расчёты по базе не нагружают систему, в которой работают продавцы.</p></details>
+</div></section><section class="row" id="job2" aria-label="WhatWhere">
+<div class="date">2018 — 2020</div>
+<div><h3>WhatWhere</h3><p class="role">Сооснователь, руководитель продукта и роста</p>
+<p>Как сооснователь отвечал за продукт продвижения мероприятий. Организаторы могли сами запустить рекламу с помощью автоматической настройки кампании.</p>
+<ul><li>Вместе с директором по маркетингу определял тарифы, отслеживал активацию и повторные заказы.</li></ul>
+<details><summary>Как проверял, доходят ли пользователи до создания события</summary><p>В группе из 78 зарегистрированных пользователей 64 начали работать с сервисом. Из них 36 создали событие. Этот шаг я отслеживал отдельно от регистрации.</p></details>
+</div></section><section class="row" id="job3" aria-label="Чойстер">
+<div class="date">Июнь 2013 — октябрь 2016</div>
+<div><h3>Чойстер</h3><p class="role">Руководитель платного трафика, SEO и лидогенерации</p>
+<p>Развивал систему публикации страниц каталога недвижимости. Ставил задачи разработчикам и проверял по коллтрекингу, какие обращения застройщики получали с площадки.</p>
 
-/* --- четвёртый вариант: плотность, навигация, разведённые подзаголовки --- */
-body{font-size:15.5px;line-height:1.62}
-section{padding:38px 0 0}
-header{padding:64px 0 26px}
-h1{font-size:58px}
-.sum{margin-top:24px;max-width:38em;font-size:17px;line-height:1.66}
-.head{display:grid;grid-template-columns:1fr minmax(0,232px);gap:44px;align-items:start}
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;display:block;
-  border:1px solid var(--hair);filter:saturate(.96)}
-.role{max-width:none}
-.sum p+p{margin-top:14px}
-.grid{max-width:none}
-.metric{padding:14px 0;grid-template-columns:minmax(0,13.5rem) 1fr;gap:38px}
-.metric b{font-size:20px;letter-spacing:-.2px;line-height:1.25}
-.metric span{line-height:1.55;max-width:74ch}
-.job{padding:22px 0;gap:34px}
-.job .jbody{grid-column:2}
-.job h3,.job .org,.job p,.job ul{grid-column:auto}
-.job h3{font-size:23px}
-.job p{margin-top:9px;color:var(--mut);max-width:44em;font-size:15.5px}
-.job ul{margin-top:11px;max-width:44em}
-.job li{margin-top:7px;margin-bottom:0}
-.metric{grid-template-columns:minmax(0,15.5rem) 1fr}
-.wrap{max-width:1000px}
-.job,section{scroll-margin-top:56px}   /* иначе липкая шапка накрывает заголовок при переходе */
-.sub{margin-top:16px;font-family:Georgia,"Liberation Serif",serif;font-style:italic;
-  font-size:14.5px;color:var(--acc);letter-spacing:.01em}
-.sub b{font-weight:400}
-nav.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--hair);
-  font-size:12.5px;letter-spacing:.04em}
-nav.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:11px;padding-bottom:11px}
-nav.top a{color:var(--mut);text-decoration:none}
-nav.top a:hover{color:var(--acc)}
-nav.top a.me{color:var(--ink);font-weight:700}
-.jump{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut);
-  padding-bottom:14px;border-bottom:1px solid var(--hair)}
-.jump a{color:var(--acc);text-decoration:none;border-bottom:1px solid transparent}
-.jump a:hover{border-bottom-color:var(--acc)}
-@media (max-width:760px){
-  .job{display:block}
-  .job .dates{padding-top:0;margin-bottom:6px}
-  .metric{display:block}
-  .metric span{margin-top:6px}
-  h1{font-size:40px}
-  nav.top{position:static}
-  .head{grid-template-columns:1fr;gap:18px}
-  .portrait{width:132px;aspect-ratio:1/1;object-position:50% 16%}
-}
-@media print{
-  @page{size:A4;margin:11mm 11mm}
-  nav.top,.jump,.cta{display:none}
-  body{font-size:11px;line-height:1.38}
-  header{padding:0 0 8px}
-  h1{font-size:28px}
-  h2{font-size:12px;padding-bottom:5px}
-  section{padding:12px 0 0}
-  .wrap{padding:0;max-width:none}
-  .sum{font-size:11.5px;line-height:1.42;max-width:none;margin-top:10px}
-  .sum p+p{margin-top:7px}
-  .contacts{margin-top:12px;padding-top:8px}
-  .head{grid-template-columns:1fr minmax(0,120px);gap:20px}
-  .grid{max-width:none}
-  .metric{display:grid;grid-template-columns:minmax(0,9.5rem) 1fr;gap:16px;padding:5px 0}
-  .metric b{font-size:13px}
-  .metric span{max-width:none;line-height:1.4}
-  .job{display:block;padding:9px 0;break-inside:avoid;page-break-inside:avoid}
-  .job .dates{display:inline;font-size:10px;color:#444}
-  .job h3{font-size:14.5px;display:inline;margin-left:8px}
-  .job .org{margin-top:2px}
-  .job p,.job ul,.metric span,.sum,.grid{max-width:none}
-  .job p{margin-top:5px}
-  .job ul{margin-top:6px}
-  .job li{margin-top:2px}
-  .sub{margin-top:8px;font-size:11px}
-  a{color:#000}
-}
-.sum p b{font-weight:600}
-.alt{font-size:12.5px;color:var(--mut)}
-.alt a{color:var(--acc)}
-</style>
-</head>
-<body id="top">
-<nav class="top"><div class="wrap"><a class="me" href="#top">Никита Кудрин</a><a href="#facts">Кратко</a><a href="#exp">Опыт</a><a href="#skills">Навыки</a><a href="#edu">Образование</a><a href="mailto:nikita@kudrin.net?subject=Внедрение ИИ / развитие бизнеса AI — обсудить роль">Написать</a></div></nav>
-<header>
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h1>Никита Кудрин</h1>
-        <div class="role">Руководитель внедрения ИИ · Развитие бизнеса AI- и IT-решений · LLM, автоматизация, инфраструктура</div>
-        <div class="sum">
-    <p>Руковожу внедрением ИИ (AI-трансформацией) в процессах продаж, исследований и привлечения и довожу его до работающей системы: от выбора модели и железа до интеграции с CRM и метрик. На моём контуре бриф по компании стоит <b>27,65 ₽ прямых расходов и ~55 минут</b> вместо 4–8 дней аналитика, <b>93% вызовов моделей исполняются локально</b> — данные остаются внутри периметра. Строю привлечение для B2B-продаж таких решений и знаю цикл сложной IT-сделки — от первого касания до передачи горячего клиента продавцам.</p>
-    <p><b>Своя AI- и серверная платформа.</b> Держу собственную инфраструктуру на Proxmox: виртуальные машины и контейнеры, локальные модели на своих GPU через vLLM и OpenAI-совместимый API, мониторинг, сети, секреты, бэкапы. Сдаю свободные GPU-мощности в аренду, поэтому понимаю GPU-облако с двух сторон — как потребитель и как хостер.</p>
-    <p><b>Исследования и автоматизация на ИИ.</b> Построил исследовательский движок на локальных моделях: около 90 исследований и разборы почти 40 крупных компаний и групп. Собственные AI-агенты для SEO, рекламы, текстов, лендингов, презентаций и исследований.</p>
-    <p><b>B2B-привлечение для продаж сложных IT-услуг.</b> Десять лет строил контур привлечения IT-аутстаффинг-холдинга: компании из <b>171 страны</b>, до договорных стадий дошли <b>Microsoft, NVIDIA, Deloitte, Huawei, Lenovo</b>, <b>258 компаний доведены до производства</b>, бюджет контура — <b>до 25 млн ₽/год</b>. Считаю экономику решения так же, как экономику канала: отключаю то, что не окупается.</p>
-        </div>
-      </div>
-      <div>
-        <img class="portrait" src="../portrait.png" alt="Никита Кудрин">
-      </div>
-    </div>
-    <div class="contacts">
-      <a href="mailto:nikita@kudrin.net">nikita@kudrin.net</a>
-      <a href="nikita-kudrin-cv-ai.pdf">Скачать PDF</a>
-      <a href="https://hh.ru/resume/b4cd6ddcff1168184a0039ed1f4e4f57636949">Резюме на hh.ru</a>
-      <a href="../en/">English version</a>
-      <span>Москва / удалённо · полная или частичная занятость</span>
-    </div>
-  </div>
-</header>
 
-<section id="facts"><div class="wrap">
-  <h2>Кратко</h2>
-  <div class="grid">
-    <div class="metric"><b>27,65 ₽ и ~55 минут</b><span>бриф по компании на собственном AI-контуре вместо 4–8 дней работы аналитика</span></div>
-    <div class="metric"><b>93% вызовов локально</b><span>модели работают на своих GPU через vLLM — данные клиента остаются внутри периметра</span></div>
-    <div class="metric"><b>171 страна в контуре</b><span>десять лет B2B-привлечения IT-аутстаффинг-холдинга: до договорных стадий дошли Microsoft, NVIDIA, Deloitte, Huawei, Lenovo</span></div>
-    <div class="metric"><b>258 компаний</b><span>доведены до производства из контура привлечения; бюджет контура — до 25 млн ₽ в год</span></div>
-  </div>
+</div></section><section class="row" id="job4" aria-label="TEL.ru">
+<div class="date">2009 — 2011</div>
+<div><h3>TEL.ru</h3><p class="role">Руководитель технической поддержки хостинга</p>
+<p>Руководил сменной службой из десяти инженеров. Организовал круглосуточную поддержку, обучение и передачу сложных обращений между линиями. Участвовал в переносе серверов между дата-центрами.</p>
+
+
+</div></section><section class="row" id="job6" aria-label="Промышленность и строительство">
+<div class="date">2004 — 2013</div>
+<div><h3>Промышленность и строительство</h3><p class="role">Продвижение оборудования и стройматериалов для промышленных заказчиков</p>
+<p>Привлекал заказчиков для производителей оборудования и стройматериалов. Собирал технические каталоги для инженеров и отделов закупок, отвечал за сайты, SEO и рекламу.</p>
+
+
 </div></section>
-
-<section id="exp"><div class="wrap">
-  <h2>Опыт</h2>
-  <div class="jump"><a href="#job0">Собственная AI- и серверная платформа</a><a href="#job1">IT-аутстаффинг-холдинг</a><a href="#job2">WhatWhere</a><a href="#job3">Чойстер</a><a href="#job4">TEL.ru</a><a href="#job5">Клиентские проекты: performance</a><a href="#job6">Промышленность и строительство</a></div>
-  <div class="job" id="job0">
-    <div class="dates">2024 — настоящее время</div>
-    <div class="jbody">
-      <h3>Основатель, архитектор и руководитель внедрения ИИ</h3>
-      <div class="org">Собственная AI- и серверная платформа, GPU-хостинг (ИП, параллельно)</div>
-      <p>Руковожу внедрением ИИ в собственных бизнес-процессах: спроектировал и эксплуатирую инфраструктуру, на которой работают исследовательские пайплайны, B2B-аналитика, генерация контента и сдача GPU в аренду. Работы веду сам и через собственных AI-агентов: они ведут часть рутинной эксплуатации по ранбукам, решения и приёмка — на мне.</p>
-      <div class="sub"><b>Что построил:</b></div>
-      <ul>
-        <li><b>Виртуализация:</b> Proxmox VE — виртуальные машины и LXC-контейнеры, проброс GPU в виртуальные машины, перенос рабочих машин с VMware на Proxmox, резервное копирование. Серверные платформы Supermicro и Intel с процессорами Xeon, удалённое управление через IPMI/BMC, сетевая загрузка (PXE).</li>
-        <li><b>LLM-инференс:</b> vLLM с открытыми моделями семейства Qwen (27–35B, тензорный параллелизм на двух GPU, квантизация INT8), OpenAI-совместимый API для своих сервисов; рядом — распознавание речи, синтез речи и модели зрения. Переключение профилей GPU под задачи.</li>
-        <li><b>Мониторинг и эксплуатация:</b> VictoriaMetrics, Grafana, Loki, Alertmanager, метрики GPU (DCGM) и серверов; учёт активов и сервисов в NetBox, секреты в Infisical, автоматизация через Ansible. После инцидента вынес мониторинг с наблюдаемого хоста — разбираю отказы до причины и записываю ранбук.</li>
-        <li><b>Сети:</b> маршрутизаторы MikroTik, сегментация офисной сети, туннели WireGuard между площадками, выходы в интернет из нескольких стран для сбора данных так, как их видит местный пользователь.</li>
-        <li><b>GPU-хостинг:</b> сдаю свободные мощности на маркетплейсах Clore.ai и Qudata и виртуальные машины на Proxmox с доступом к GPU под ComfyUI и другие задачи; свои Docker-образы для генерации, ценообразование и разбор 33 площадок аренды GPU.</li>
-        <li><b>Исследовательский движок на локальных моделях:</b> поиск по Google и Яндексу, чтение сайтов, Telegram, YouTube, LinkedIn, hh; проверка цитат по источнику и судьи качества на моделях. Около 90 исследований, разборы почти 40 крупных компаний и групп (банки, госкомпании, ритейл, телеком), бриф по компании — 27,65 ₽ прямых расходов и ~55 минут.</li>
-        <li><b>Браузерная автоматизация:</b> парк браузеров Playwright для проверки региональной выдачи, цен и рекламы, сбора данных и тестов.</li>
-        <li><b>Генеративные медиа:</b> пайплайн вертикальных видео на открытой модели Wan 2.2 и ComfyUI на своём GPU, генерация фото и доставка готового результата через Telegram-бота.</li>
-        <li><b>Почтовая инфраструктура под ключ:</b> CLI поднимает и настраивает mail-сервер с доменами и ящиками, проверено живым деплоем — письмо приходит в inbox Gmail с прошедшими SPF, DKIM и DMARC.</li>
-        <li><b>Внедрение для клиента:</b> POC на Dify для HR-tech-сервиса — развернул платформу на своей виртуальной машине, собрал рабочее пространство на локальной модели и передал комплект команде клиента.</li>
-      </ul>
-      <p><b>Что это даёт:</b> гипотеза проверяется за часы и почти без бюджета, данные клиента не уходят в чужое облако, а стоимость одной операции измеряется копейками, а не счётом подрядчика.</p>
-    </div>
-  </div>
-  <div class="job" id="job1">
-    <div class="dates">12.2015 — настоящее время</div>
-    <div class="jbody">
-      <h3>Сооснователь / Co-founder · Head of GTM, внедрение ИИ в продажи</h3>
-      <div class="org">IT-аутстаффинг-холдинг (NDA)</div>
-      <p>Построил и десять лет развивал систему привлечения для международного B2B-направления — продажи IT-специалистов и команд компаниям по всему миру: сбор и обогащение данных, собственная почтовая инфраструктура, каденции, квалификация в CRM, передача прогретых лидов в продажи.</p>
-      <p><b>Внедрение ИИ в продажи холдинга</b> — от отбора компаний до сделки; контуром пользовались <b>30+ человек</b> команды продаж и привлечения:</p>
-      <ul>
-        <li><b>Исследование и тиринг рынка:</b> AI-контур исследований и обогащения построил с нуля, на своём железе — 12 исследовательских модулей на Python, 8 источников данных, ранжирование компаний по ICP 1–10 и Tier; <b>93% вызовов моделей локально</b>.</li>
-        <li><b>Упаковка сделок:</b> AI-агенты готовят для продавцов презентации, графику и лендинги под отрасль и задачу клиента; агенты для исследований компаний и рынков.</li>
-        <li>CRM Close выстроил сам с нуля: двенадцать статусов лида и правила перехода, автоворонки, интеграции по API. Разбор ответов, классификацию и обогащение базы, простановку статусов автоматизировал с помощью моделей, Python и n8n.</li>
-        <li>Обогащение и классификация базы моделями: язык и письменность имени, страна компании, признак экспата и русскоязычности — на этом строилась сегментация кампаний по гео и языку.</li>
-        <li>Зеркало CRM в PostgreSQL для аналитики без нагрузки на рабочую систему; классы доставляемости по <b>31,18 млн</b> адресов лидов.</li>
-        <li>Интеграции: поставщики поисковых данных, сбор профилей через Apify, автоматические выгрузки в таблицы и отчёты в Telegram.</li>
-      </ul>
-      <div class="sub"><b>B2B-продажи и результат:</b></div>
-      <ul>
-        <li>Из контура дошли до договорных стадий <b>Microsoft, NVIDIA, Deloitte, Nokia, Huawei, Ericsson, Philips, PwC, Mercedes-Benz, Toyota, Lenovo</b>; в тендерах — Accenture, IBM, Siemens. В этих четырнадцати брендах 116 квалифицированных лидов (MQL → SQL) из сорока страновых юрлиц.</li>
-        <li>Воронка до контракта за 2018–2026: 220 630 проконтактированных компаний → 19 086 квалифицированных лидов → 858 сделок на договорных стадиях → <b>258 компаний доведены до производства</b> (договор заключён, начат подбор специалистов). Медианный путь от первого исходящего письма до договора — 3,6 месяца.</li>
-        <li><b>Бюджет контура — до 25 млн ₽/год на пике:</b> закупка данных, инфраструктура, подрядчики и сервисы. Планировал по статьям, обосновывал под целевые показатели, отчитывался по факту.</li>
-        <li>Юнит-экономика как рабочий инструмент: считал прямые расходы на лид, принятый продажами, и отключал сегменты, где результат обходился <b>в шесть-восемь раз дороже</b> рабочих.</li>
-        <li>Экономика закупки данных: за 15 месяцев объём <b>×6</b> при росте бюджета в 1,8 раза, цена единицы −70%, <b>экономия 35,8 млн ₽</b> относительно стартовой цены.</li>
-        <li>Пайплайн тестирования гипотез — <b>5 697 флайтов</b> «продукт × гео × отрасль × размер компании × роль ЛПР»; решение о продолжении — по цене результата.</li>
-        <li>География: компании из <b>171 страны</b>, сделки открывались в 133, кампании на шести языках.</li>
-      </ul>
-      <p>Команда: шесть специалистов за период, 3–4 одновременно, оформление через подряд и ИП. Нанимал, обучал, ставил KPI, принимал работу. Отвечал за pipeline и цену результата перед C-level.</p>
-    </div>
-  </div>
-  <div class="job" id="job2">
-    <div class="dates">2018 — 2020</div>
-    <div class="jbody">
-      <h3>Сооснователь / Co-founder · Product/Growth Lead (параллельно)</h3>
-      <div class="org">WhatWhere (глобальная events-платформа)</div>
-      <p>Международный проект: каталог событий городов мира, собираемый из социальных сетей, клиенты в России, США, Канаде, Черногории и Израиле, биллинг через PayPal.</p>
-      <ul>
-        <li><b>Self-service B2B SaaS для малого бизнеса с тарифной сеткой:</b> AI-настройка рекламной кампании (нейросети) вместо агентства, запуск за 10 минут; монетизация — комиссия от рекламного бюджета от 30% плюс подписка.</li>
-        <li>Когортная воронка активации: 78 регистраций → 64 активных (82%) → 36 создали событие.</li>
-        <li>Growth-машина с нуля: в пиковый месяц 124 953 собранных контакта и 421 652 письма; воронка месяца — 2 738 квалифицированных лидов → 82 продажи.</li>
-        <li>Три новых продуктовых контура за год: продажа билетов через интеграцию с внешним провайдером, маркетплейс исполнителей, бартерная программа обмена трафиком.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job" id="job3">
-    <div class="dates">06.2013 — 10.2016</div>
-    <div class="jbody">
-      <h3>Руководитель платного трафика, SEO и лидогенерации (внешний консультант)</h3>
-      <div class="org">Чойстер (агрегатор недвижимости)</div>
-      <p>Отвечал за трафик и его монетизацию: лиды и звонки, продаваемые застройщикам, продуктовое SEO на миллионах страниц, медийная монетизация.</p>
-      <ul>
-        <li><b>Продажи B2B:</b> 500+ рекламодателей, застройщики первого эшелона — ПИК, ЛСР, Эталон, ФСК «Лидер», MR Group, Донстрой; продавал 17 медийным агентствам; выручка направления <b>1,4–3,8 млн ₽/мес</b>, 691 договор.</li>
-        <li><b>Самообслуживаемый лид-маркетплейс</b> (2016): покупка звонков по таргетингу, пакетные лимиты, антифрод, критерий качества — звонок от 30 секунд.</li>
-        <li>Себестоимость звонка <b>10 000 → 3 500 ₽</b> на лучших связках; трафик <b>78 тыс. → 3,47 млн визитов/мес</b>.</li>
-        <li>Технический контур монетизации: собственный ad-server (AdFox) и SSP — 529 баннеромест, 21 DSP-покупатель в аукционе; колтрекинг с ценой звонка по 20+ площадкам; нашёл утечку атрибуции 20–40% звонков.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job" id="job4">
-    <div class="dates">2009 — 2011</div>
-    <div class="jbody">
-      <h3>Руководитель технической поддержки хостинга</h3>
-      <div class="org">TEL.ru</div>
-      <p>Руководил службой технической поддержки хостинг-провайдера: команда из <b>10 инженеров</b>, работа <b>24/7</b> по сменам, тысячи обращений в месяц в рамках SLA. Выстроил систему поддержки и регламенты смен, прошёл с парком серверов переезд между дата-центрами, отвечал за железо — от сборки сервера и монтажа стойки до цены колокейшна.</p>
-      <ul>
-        <li><b>Команда и найм:</b> набор через hh и собственную воронку, стажировка как этап отбора, ускоренный курс для новичков; обучал инженеров, составлял сменный график; линии поддержки с эскалацией сложных случаев на старших инженеров и администраторов; база знаний и регламенты типовых работ.</li>
-        <li><b>Системы поддержки:</b> внедрил helpdesk Kayako с базой знаний, перевёл задачи смен в систему проектов, ввёл регламент сдачи и приёма смены, круглосуточный прямой телефон и онлайн-чат.</li>
-        <li><b>Сервисы и стек:</b> серверы клиентов — виртуальный хостинг, VPS и выделенные серверы; DNS, почта, биллинг и софт; панели и биллинг — H-Sphere, Plesk, Virtuozzo, ISPmanager и BILLmanager, WHMCS; мониторинг — Nagios.</li>
-        <li><b>Переезд дата-центров (2009):</b> провёл службу и парк серверов через переезд между площадками (DataLine, Теленет): график работ, маркировка и учёт серверов, коммуникация с клиентами, компенсация простоя, разбор потерь сети.</li>
-        <li><b>Ёмкость стоек и экономика:</b> замерял ток по стойкам, перераспределял оборудование по шести стойкам под лимиты питания и места, считал себестоимость юнита и ватта для цены колокейшна.</li>
-        <li><b>Железо:</b> диагностика и замена комплектующих серверов, RAID и дисковые массивы; подготовка серверов к продаже — сборка и монтаж в стойку, диски, память, PXE-установка ОС; удалённое управление через KVM/IPMI и iKVM.</li>
-        <li><b>Инциденты и SLA:</b> контроль сроков ответа и решения, разбор аварий до причины, информирование клиентов при сбоях, отчётность руководству по нагрузке и качеству.</li>
-        <li><b>Связь с бизнесом:</b> удержание клиентов за счёт качества поддержки, помощь клиентам при переходе на более мощные тарифы; инициировал и подготовил проект бесплатного VPS-хостинга на простаивающем железе (XEN/OpenVZ + BILLmanager).</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job" id="job5">
-    <div class="dates">2013 — 2025</div>
-    <div class="jbody">
-      <h3>Клиентские проекты: performance, GTM и аналитика (параллельно)</h3>
-      <ul>
-        <li><b>ЦИАН, 2023:</b> SEO-аудит всех продуктовых вертикалей по договору ИП — доступ уровня владельца к 12 региональным поддоменам, Метрике, Google Search Console и логам. Отчёт принят и оплачен.</li>
-        <li><b>Visabot (США, immigration-tech):</b> ИИ-бот в Facebook Messenger, собиравший пакет документов на грин-карту за $150 вместо адвоката; отвечал за платное привлечение. Диагноз «покупают пришедшие из прессы» развернул канал: за шесть дней — с 60 заявок по $2 до 434 контактов, цена лида ~$1.</li>
-        <li><b>Solar Staff:</b> стратегия выхода на рынок США и аутбаунд-пилот на 46 тыс. писем — open rate 8,72% → 18,36%, reply rate 0,14% → 0,80%.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job" id="job6">
-    <div class="dates">2004 — 2013</div>
-    <div class="jbody">
-      <h3>Интернет-маркетинг под ключ (внешний исполнитель)</h3>
-      <div class="org">Промышленность и строительство</div>
-      <p>Орловский производитель промышленного оборудования вышел через сайт на Москву и поставлял в <b>52 региона России</b>: структура и каталог, семантика, тексты, вывод в поиск, поддержка.</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <h2>Ключевые навыки</h2>
-  <div class="chips"><span class="chip">Внедрение ИИ</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">AI-агенты</span><span class="chip">Prompt engineering</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">API-интеграции</span><span class="chip">n8n</span><span class="chip">Автоматизация бизнес-процессов</span><span class="chip">Анализ бизнес-процессов</span><span class="chip">Linux</span><span class="chip">Администрирование серверов Linux</span><span class="chip">DevOps</span><span class="chip">Proxmox</span><span class="chip">Docker</span><span class="chip">vLLM</span><span class="chip">PostgreSQL</span><span class="chip">Grafana</span><span class="chip">Ansible</span><span class="chip">MikroTik</span><span class="chip">WireGuard</span><span class="chip">Настройка DNS</span><span class="chip">Управление проектами</span><span class="chip">Проведение презентаций</span><span class="chip">Активные продажи</span><span class="chip">Резервное копирование</span><span class="chip">Playwright</span><span class="chip">CRM</span><span class="chip">B2B Продажи</span><span class="chip">Развитие бизнеса</span><span class="chip">Поиск и привлечение клиентов</span><span class="chip">Лидогенерация</span><span class="chip">Ведение переговоров</span><span class="chip">Пресейл</span><span class="chip">Go-to-Market Strategy</span><span class="chip">Юнит-экономика</span><span class="chip">Управление командой</span></div>
-  <a class="cta" href="mailto:nikita@kudrin.net?subject=Внедрение ИИ / развитие бизнеса AI — обсудить роль">Написать — обсудить роль</a>
-</div></section>
-
-<section id="edu"><div class="wrap">
-  <h2>Образование</h2>
-  <div class="job">
-    <div class="dates">2008</div>
-    <h3>«Прикладная информатика в экономике»</h3>
-    <div class="org">РГУИТП — Российский государственный университет инновационных технологий и предпринимательства, Москва</div>
-  </div>
-  <div class="job">
-    <div class="dates">2009 — 2010 · повышение квалификации</div>
-    <h3>«Менеджмент в сфере интернет-технологий»</h3>
-    <div class="org">RMA</div>
-  </div>
-</div></section>
-
-<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-  <span>© 2026 Никита Кудрин · обновлено 2026-11-16</span>
-  <span class="alt">Профиль в маркетинге и росте — <a href="../">cv.kudrin.net</a></span>
-</div></footer>
-</body>
-</html>
+</div>
+<div class="tint"><section class="shell part" id="projects"><h2>Параллельные проекты</h2>
+<article class="row"><div class="date">С 2024 года</div><div><h3>GPU-хостинг</h3><p>Сдаю свободные вычислительные мощности и виртуальные машины с доступом к GPU. Сравнил 33 площадки аренды, подбирал цены и собирал образы для клиентов.</p></div></article><article class="row" id="job5"><div class="date">2013 — 2025</div><div><h3>Клиентские проекты · Visabot</h3><p>Отвечал за привлечение пользователей для бота, который помогал собрать документы для иммиграции в США. Сопоставил заявки из рекламы с реальными покупками и выявил убыточность канала.</p></div></article><article class="row"><div class="date">С 2008 года</div><div><h3>МурМяу</h3><p>Основал волонтёрский проект помощи кошкам. В 2026 году автоматизировал подготовку вертикальных видео для объявлений на собственном GPU.</p></div></article>
+</section></div>
+<section class="shell part" id="how"><h2 id="skills">Ключевые навыки</h2>
+<div class="row"><h3 class="small">Модели и данные</h3><p>Локальный запуск языковых моделей через vLLM, Dify, Python, PostgreSQL, интеграции с Close CRM и OpenAI-совместимым API.</p></div><div class="row"><h3 class="small">Эксплуатация</h3><p>Proxmox, Docker, Ansible, Grafana, VictoriaMetrics. Мониторинг загрузки GPU, резервное копирование и разбор причин сбоев.</p></div><div class="row"><h3 class="small">Внедрение</h3><p>Выбор процесса для пилота, проверка качества на рабочих примерах, расчёт прямых затрат и передача сервиса пользователям.</p></div>
+</section>
+<section class="shell part" id="education"><h2 id="edu">Образование</h2>
+<div class="row"><div class="date">2008</div><div><h3 class="small">РГУИТП</h3><p>Прикладная информатика в экономике</p></div></div><div class="row"><div class="date">2009–2010</div><div><h3 class="small">RMA</h3><p>Менеджмент в сфере интернет-технологий</p></div></div>
+</section>
+<section class="dark" id="talk"><div class="shell part"><h2>Как проверить пользу ИИ на одной рабочей задаче</h2><p>Если вы выбираете процесс для автоматизации, пришлите описание роли. На встрече покажу, как проверял досье на компании и организовал передачу результатов продавцам.</p>
+<a data-cta="final" href="mailto:nikita@kudrin.net">nikita@kudrin.net</a> 
+</div></section></main>
+<footer><nav class="profiles shell" aria-label="Профили резюме">
+<span>Специализации</span>
+<a href="../" >Директор по маркетингу</a><a href="../seo/" >Head of SEO</a><a href="../b2b/" >B2B-маркетинг</a><a href="./" aria-current="page">Внедрение ИИ</a><a href="../pmm/" >Продуктовый маркетинг</a>
+</nav></footer>
+</body></html>
